@@ -8,6 +8,7 @@
 - 抓取网页正文后发布到博客
 - 自动上传本地图片和第三方图片
 - 选择分类和发布状态（发布参数使用分类 `name`，不是分类 URL 的 `slug`）
+- 正式发布并验收后，自动生成公众号横封和方形分享图，发回当前对话。默认草稿不触发。
 
 ## 安装
 
@@ -20,6 +21,17 @@
 至少需要保留：
 
 - `SKILL.md`
+
+### 启用公众号封面
+
+在同一智能体中安装 [qiaomu-cover-designer](https://github.com/joeseesun/qiaomu-cover-designer)，启用图像生成工具，安装 [ImageMagick 7](https://imagemagick.org/script/download.php)。
+
+```bash
+npx skills add joeseesun/qiaomu-cover-designer
+magick -version
+```
+
+例如“把这篇 Markdown 正式发布到博客”。验证文章后，智能体会展示横图并给出三种尺寸的链接。说“只发布，不做封面”可跳过。未配置生图环境时仍可发文，之后可以只补封面。封面默认只在当前对话交付。
 
 ## 配置
 
